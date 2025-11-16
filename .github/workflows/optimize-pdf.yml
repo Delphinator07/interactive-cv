@@ -1,0 +1,65 @@
+name: Optimize PDF
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qpdf ghostscript
+
+      - name: Show current file info
+        run: |
+          echo "Current file:"
+          ls -l public/AlfonsoFabioMitiliniCV.pdf || true
+          sha256sum public/AlfonsoFabioMitiliniCV.pdf || true
+
+      - name: Linearize with qpdf (if available)
+        run: |
+          set -e
+          cp public/AlfonsoFabioMitiliniCV.pdf public/AlfonsoFabioMitiliniCV.original.pdf
+          if command -v qpdf >/dev/null 2>&1; then
+            qpdf --linearize public/AlfonsoFabioMitiliniCV.original.pdf public/AlfonsoFabioMitiliniCV.linear.pdf || cp public/AlfonsoFabioMitiliniCV.original.pdf public/AlfonsoFabioMitiliniCV.linear.pdf
+          else
+            cp public/AlfonsoFabioMitiliniCV.original.pdf public/AlfonsoFabioMitiliniCV.linear.pdf
+          fi
+
+      - name: Optimize with Ghostscript
+        run: |
+          set -e
+          if command -v gs >/dev/null 2>&1; then
+            gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.5 -dPDFSETTINGS=/ebook -dNOPAUSE -dQUIET -dBATCH -sOutputFile=public/AlfonsoFabioMitiliniCV.optim.pdf public/AlfonsoFabioMitiliniCV.linear.pdf || cp public/AlfonsoFabioMitiliniCV.linear.pdf public/AlfonsoFabioMitiliniCV.optim.pdf
+          else
+            cp public/AlfonsoFabioMitiliniCV.linear.pdf public/AlfonsoFabioMitiliniCV.optim.pdf
+          fi
+
+      - name: Show optimized file info
+        run: |
+          ls -l public/AlfonsoFabioMitiliniCV.optim.pdf || true
+          sha256sum public/AlfonsoFabioMitiliniCV.optim.pdf || true
+          echo "Diff sizes:"
+          du -h public/AlfonsoFabioMitiliniCV.original.pdf public/AlfonsoFabioMitiliniCV.optim.pdf || true
+
+      - name: Replace original and commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          mv public/AlfonsoFabioMitiliniCV.optim.pdf public/AlfonsoFabioMitiliniCV.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/AlfonsoFabioMitiliniCV.pdf
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Optimize PDF for web (linearize & compress)"
+            git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,28 @@
+{
+  "hosting": [
+    {
+      "site": "fabiomitilini",
+      "public": "dist",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "/AlfonsoFabioMitiliniCV.pdf",
+          "headers": [
+            { "key": "Content-Type", "value": "application/pdf" },
+            { "key": "Content-Disposition", "value": "inline; filename=\"AlfonsoFabioMitiliniCV.pdf\"" }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  ]
+}

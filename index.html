@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <title>Ing. Alfonso Fabio Mitilini</title>
+    <meta
+      name="description"
+      content="Electronic Engineer • Control Systems • Military Officer. Interactive CV, projects, publications, and roadmap."
+    />
+
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://your-domain.example/" />
+  <meta name="author" content="Alfonso Fabio Mitilini" />
+  <meta name="keywords" content="CV, Curriculum, Electronic Engineer, Control Systems, UAV, UGV, Aerospace, Army, Mitilini" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Ing. Alfonso Fabio Mitilini – Interactive CV" />
+  <meta name="twitter:site" content="@yourhandle" />
+  <meta name="twitter:creator" content="@yourhandle" />
+
+    <!-- Favicon / PWA (sostituisci i path con i tuoi asset) -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Theme-color (cambia in base al tema) -->
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Alfonso Fabio Mitilini — Interactive CV" />
+    <meta property="og:description" content="Electronic Engineer • Control Systems • Military Officer. Interactive CV, projects and publications." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:url" content="https://fabiomitilini.web.app/" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alfonso Fabio Mitilini — Interactive CV" />
+    <meta name="twitter:description" content="Electronic Engineer • Control Systems • Military Officer. Interactive CV, projects and publications." />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- usa display=swap per evitare FOIT -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload di asset critici (aggiorna i path ai tuoi file reali) -->
+    <!-- <link rel="preload" as="image" href="/your-avatar.jpg" /> -->
+    <!-- <link rel="preload" as="image" href="/og-image.png" /> -->
+
+    <!-- Applica subito il tema salvato PRIMA del paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.setAttribute('data-theme', theme);
+        } catch(e) {}
+      })();
+    </script>
+
+    <!-- Colore di sfondo di fallback per evitare flash -->
+    <style>
+      :root[data-theme='light'] { background: #f6f8fb; }
+      :root[data-theme='dark'] { background: #0b1220; }
+      html, body { height: 100%; }
+      body { margin: 0; }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      <div style="padding:12px; text-align:center; background:#fff3cd; color:#4c3c06; font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;">
+        Questo sito richiede JavaScript per funzionare correttamente.
+      </div>
+    </noscript>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function(err){ console.warn('SW registration failed', err) })
+        })
+      }
+    </script>
+  </body>
+</html>

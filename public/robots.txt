@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fabiomitilini.web.app/sitemap.xml

@@ -1,0 +1,91 @@
+/* src/index.css */
+
+/* 1) Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2) Base resets + font + smooth scroll */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html, body, #root {
+    height: 100%;
+    min-height: 100%;
+  }
+  body {
+    @apply antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  /* Usa la famiglia 'Inter' che hai importato in index.html */
+  :root {
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  }
+  /* Applica di default la sans di Tailwind (che nel config punta a Inter) */
+  * {
+    font-family: var(--font-sans);
+  }
+}
+
+/* 3) Theme tokens (light pastel / dark slate) */
+:root {
+  /* background gradient + text ink */
+  --bg-from: #f6f8fb; /* azzurrino molto chiaro */
+  --bg-to:   #eef2f8;
+  --ink:     #0f172a;
+
+  /* nav backdrop */
+  --nav-bg: rgba(255,255,255,0.65);
+
+  /* soft glows */
+  --glow-1: rgba(99,102,241,0.22);   /* indigo */
+  --glow-2: rgba(168,85,247,0.18);   /* purple */
+
+  /* KPI / card gradient */
+  --card-from: #f1f5ff;
+  --card-to:   #e9eefc;
+}
+
+.dark:root {
+  --bg-from: #0b1220;
+  --bg-to:   #0f172a;
+  --ink:     #e2e8f0;
+
+  --nav-bg: rgba(2,6,23,0.65);
+
+  --glow-1: rgba(56,189,248,0.24);   /* cyan */
+  --glow-2: rgba(147,51,234,0.20);   /* purple */
+
+  --card-from: #0f172a;
+  --card-to:   #0b1324;
+}
+
+/* 4) Utilities aggiuntive */
+@layer utilities {
+  .tracking-tightish {
+    letter-spacing: -0.005em;
+  }
+}
+
+/* 5) A11y helper (già presente in Tailwind, ma lo rendiamo un po’ migliore al focus) */
+@layer components {
+  .focus\:not-sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+}
+
+/* 6) (Opzionale) Stili di stampa soft per non perdere il layout */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #ffffff !important; }
+}
